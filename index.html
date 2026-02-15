@@ -1,49 +1,65 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>For My Forever Love ❤️</title>
 
     <style>
         body {
             margin: 0;
-            text-align: center;
             font-family: Arial, sans-serif;
             background: linear-gradient(to right, #ff758c, #ff7eb3);
             color: white;
-            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
         }
 
         h1 {
-            margin-top: 80px;
-            font-size: 50px;
+            font-size: 8vw;
+            margin-bottom: 10px;
         }
 
         #typing {
-            font-size: 22px;
-            margin-top: 20px;
+            font-size: 5vw;
+            margin: 15px 0;
             min-height: 40px;
         }
 
         button {
-            padding: 15px 30px;
-            font-size: 18px;
+            padding: 12px 25px;
+            font-size: 4.5vw;
             border: none;
             border-radius: 10px;
             background-color: white;
             color: #ff4e7a;
             cursor: pointer;
-            margin: 15px;
+            margin: 10px;
             transition: 0.3s;
         }
 
         button:hover {
-            transform: scale(1.1);
+            transform: scale(1.05);
+        }
+
+        #proposal {
+            margin-top: 20px;
+        }
+
+        #proposal h2 {
+            font-size: 6vw;
         }
 
         #message {
             display: none;
             margin-top: 20px;
-            font-size: 24px;
+            font-size: 5vw;
             font-weight: bold;
         }
 
@@ -60,6 +76,15 @@
                 opacity: 0;
             }
         }
+
+        /* Desktop adjustment */
+        @media (min-width: 768px) {
+            h1 { font-size: 50px; }
+            #typing { font-size: 22px; }
+            button { font-size: 18px; }
+            #proposal h2 { font-size: 28px; }
+            #message { font-size: 24px; }
+        }
     </style>
 </head>
 
@@ -73,20 +98,20 @@
 
     <div id="proposal" style="display:none;">
         <h2>Will you be mine forever? 💍</h2>
-        <button onclick="yes()">Yes ❤️</button>
-        <button onmouseover="moveButton(this)">No 😜</button>
+        <div>
+            <button onclick="yes()">Yes ❤️</button>
+            <button ontouchstart="moveButton(this)" onmouseover="moveButton(this)">No 😜</button>
+        </div>
     </div>
 
     <div id="message">
         You are my happiness, my peace, and my forever person ❤️✨
     </div>
 
-    <!-- Add your romantic mp3 file in same folder -->
     <audio id="bgMusic" src="music.mp3"></audio>
 
 <script>
 
-    // Typing Effect
     let text = "You are the best thing that ever happened to me ❤️";
     let i = 0;
 
@@ -94,35 +119,31 @@
         if (i < text.length) {
             document.getElementById("typing").innerHTML += text.charAt(i);
             i++;
-            setTimeout(typeEffect, 80);
+            setTimeout(typeEffect, 70);
         }
     }
 
     window.onload = typeEffect;
 
-    // Start Surprise
     function startSurprise() {
         document.getElementById("bgMusic").play();
         document.getElementById("proposal").style.display = "block";
         createHearts();
     }
 
-    // Yes Button
     function yes() {
         document.getElementById("message").style.display = "block";
         createHearts();
     }
 
-    // Moving No Button
     function moveButton(button) {
         button.style.position = "absolute";
-        button.style.left = Math.random() * 80 + "vw";
-        button.style.top = Math.random() * 80 + "vh";
+        button.style.left = Math.random() * 70 + "vw";
+        button.style.top = Math.random() * 70 + "vh";
     }
 
-    // Falling Hearts
     function createHearts() {
-        for (let i = 0; i < 30; i++) {
+        for (let i = 0; i < 25; i++) {
             let heart = document.createElement("div");
             heart.innerHTML = "❤️";
             heart.className = "heart";
@@ -132,7 +153,7 @@
 
             setTimeout(() => {
                 heart.remove();
-            }, 5000);
+            }, 4000);
         }
     }
 
